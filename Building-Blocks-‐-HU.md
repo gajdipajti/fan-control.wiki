@@ -1,6 +1,6 @@
 # Építőelemek
 
-*A dokumentáció, rajzok, áramköri vázlatok CC BY-SA-4.0 license alatt érhetőek el.*
+*A dokumentáció, rajzok, áramköri vázlatok [CC BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.hu) license alatt érhetőek el.*
 
 Az építőelemeket, amikkel dolgozni fogunk, vagy más projekt során előkerülhet, itt gyűjtöm össze. Nehéz meghúzni a vonalat, hogy mit írjak le és mit hivatkozzak be. Ami fontos, hogy nem kell végigolvasni, mindenki válogassa ki számára a nem világos elemeket, és ha még kérdés van, akkor inkább térjen vissza ide. Idővel bővíteni fogom, és ábrákkal tarkítani.
 

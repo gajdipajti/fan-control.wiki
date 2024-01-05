@@ -1,6 +1,6 @@
 # Building Blocks
 
-*Schematics, drawings, and the documentation is under CC BY-SA-4.0.*
+*The documentation, drawings, and circuit diagrams are available under the [CC BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.*
 
 The building blocks that we will work with, or that may come up during other projects, are collected here. It's hard to draw the line between what to write down and what to reference only. The important thing is that you don't have to read it all the way through, everyone should pick out the unclear elements for themselves, and if you still have questions, you should come back here instead. I will expand this page over time and season it it with figures.
 

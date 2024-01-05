@@ -10,18 +10,18 @@ If you have an idea about how to improve the project, just file an issue.
 
 ## Magyar nyelvű tartalom és tartalomjegyzék
 
-1. [Platformok](./Platforms---HU.md)
-2. [Építőelemek](./Building-Blocks-‐-HU.md)
-3. [Szerzámozottság](./Equipment---HU.md)
-4. [Áramkör](./Circuit---HU.md)
-5. [Arduino Nano kód](./NanoCode---HU.md)
-6. [Munin modul](./MuninPlugin---HU.md)
+1. [Platformok](./Platforms-‐-HU)
+2. [Építőelemek](./Building-Blocks-‐-HU)
+3. [Szerzámozottság](./Equipment-‐-HU)
+4. [Áramkör](./Circuit-‐-HU)
+5. [Arduino Nano kód](./NanoCode-‐-HU)
+6. [Munin modul](./MuninPlugin-‐-HU)
 
 ## Contents and table of contents in english
 
-1. [Platforms](./Platforms---EN.md)
-2. [Building Blocks](./Building-Blocks-‐-EN.md)
-3. [Equipment](./Equipment---EN.md)
-4. [Circuit](./Circuit---EN.md)
-5. [Arduino Nano code](./NanoCode---EN.md)
-6. [Munin plugin](./MuninPlugin---EN.md)
+1. [Platforms](./Platforms-‐-EN)
+2. [Building Blocks](./Building-Blocks-‐-EN)
+3. [Equipment](./Equipment-‐-EN)
+4. [Circuit](./Circuit-‐-EN)
+5. [Arduino Nano code](./NanoCode-‐-EN)
+6. [Munin plugin](./MuninPlugin-‐-EN)
