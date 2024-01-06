@@ -191,7 +191,7 @@ short waitPeriod = 1000;
 unsigned long startWait = 0;
 ```
 
-# The setup() function
+## The setup() function
 
 The [setup()](https://www.arduino.cc/reference/en/language/structure/sketch/setup/) function is called once every time the Arduino starts up. We set the output-inputs, interrupts, Timer frequencies, communication via [Serial port](https://www.arduino.cc/reference/en/language/functions/communication/serial/) here.
 
