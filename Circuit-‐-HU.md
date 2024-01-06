@@ -4,6 +4,10 @@
 
 ## Arduino Nano áramkör
 
+![fan-control-nano](img/fan-control-nano-schematic.png)
+
 ## Hogyan kezdjük
 
 ## Raspberry Pi áramkör
+
+![fan-control-rpi](img/fan-control-rpi-schematic.png)
