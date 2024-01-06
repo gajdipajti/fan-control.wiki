@@ -35,7 +35,7 @@ Pin Assignment:
    * PIN D3  (Timer2) Tachometer - Interrupt ChD
 
   Temperature measurement (one is enough):
-   * PIN D12          Dallas 1-wire DS18B20
+   * PIN D4           Dallas 1-wire DS18B20
    * PIN A7  (ADC)    LM35
    * PIN A6  (ADC)    NTC Thermistor - NTC B57164K0472K000 Rn: 4k7 Ohm; K = 3950; Rs = 4k7 Ohm
    * PIN A0  (ADC)    AD22100KTZ
@@ -45,7 +45,7 @@ Pin Assignment:
    * PIN A3  (ADC) - tC
 
   Optional display pins:
-   * PIN D4        - button press
+   * PIN D12       - button press
    * PIN A4  (LCD) - reserved for I2C
    * PIN A5  (LCD) - reserved for I2C
 
@@ -94,20 +94,20 @@ Serial Commands:
 * Variable types used:
   * [bool](https://www.arduino.cc/reference/en/language/variables/data-types/bool/) - true-false.
   * [byte](https://www.arduino.cc/reference/en/language/variables/data-types/byte/) - 8-bit for positive integers [0-255].
-  * [char](https://www.arduino.cc/reference/en/language/variables/data-types/char/) - stored in 8-bit [ASCII](https://www.arduino.cc/en /Reference/ASCIIchart) characters, they can also be interpreted as bytes.
+  * [char](https://www.arduino.cc/reference/en/language/variables/data-types/char/) - stored in 8-bit [ASCII](https://www.arduino.cc/en/Reference/ASCIIchart) characters, they can also be interpreted as bytes.
   * [short](https://www.arduino.cc/reference/en/language/variables/data-types/short/) - 16-bit integers in the range [-32768-32767].
   * [float](https://www.arduino.cc/reference/en/language/variables/data-types/float/) - for floating point numbers stored in 32-bit. If we want to calculate with floating precision, we use the decimal sign, for example 25.00
-  * [unsigned long](https://www.arduino.cc/reference/en/language/variables/data-types/unsignedlong/) - large integers stored in 32-bit are [0-(2^32-1) ] range.
+  * [unsigned long](https://www.arduino.cc/reference/en/language/variables/data-types/unsignedlong/) - large integers stored in 32-bit are [ 0-(2^32-1) ] range.
   * [String](https://www.arduino.cc/reference/en/language/variables/data-types/stringobject/) - to store texts, eats memory and storage space. Object. Many functions are defined for it, which makes our life easier.
 * Modifiers used:
   * [const](https://www.arduino.cc/reference/en/language/variables/variable-scope-qualifiers/const/) - Constants, we cannotchange their value at runtime.
   * [volatile](https://www.arduino.cc/reference/en/language/variables/variable-scope-qualifiers/volatile/) - places the variable in RAM because its value can change, for example, in case of interrupts.
 * I also define the physical pins here according to the constant byte type.
-* The temperature source can be modified with the **char tempSource = 'D';** variable.
-* In the case of arrays, if they are only one-dimensional, it is not necessary to define the size, for example **const byte pwm[] = {5, 6, 9, 10, 11};** line.
-* For the sake of simplification, it is recommended to use larger arrays so that individual values can be referred to dynamically. This is what I'm working on with the **pwm[]** and **preset[][8]** arrays. I store the speed and temperature settings in the latter.
+* The temperature source can be modified with the `char tempSource = 'D';` variable.
+* In the case of arrays, if they are only one-dimensional, it is not necessary to define the size, for example `const byte pwm[] = {5, 6, 9, 10, 11};` line.
+* For the sake of simplification, it is recommended to use larger arrays so that individual values can be referred to dynamically. This is what I'm working on with the `pwm[]` and `preset[][8]` arrays. I store the speed and temperature settings in the latter.
 * I reserve two analog pins for the I^2 LCD display.
-* If something needs to be changed, it is the **preset[][8]** settings and the temperature data source. I don't think you need to delete the code.
+* If something needs to be changed, it is the `preset[][8]` settings and the temperature data source. I don't think you need to delete the code.
 
 ```Arduino
 #include <Wire.h> 
@@ -198,9 +198,9 @@ The [setup()](https://www.arduino.cc/reference/en/language/structure/sketch/setu
 * I usually toggle the LED on the Arduino Nano at the beginning and end of the function.
 * [For the serial port](https://www.arduino.cc/reference/en/language/functions/communication/serial/) it is worth using the 115200 bps speed if we have the resources.
 * Interrupts are handled by [attachInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/) and [digitalPinToInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/digitalpintointerrupt/). The interrupts are attached to the appropriate pins with these calls. [other](http://gammon.com.au/interrupts)
-* I had a little fun with setting the Timers, you can read more about this in the PWM wiki subsection. The Timers' frequeny should be speed up
+* I had a little fun with setting the Timers, you can read more about this in the PWM wiki subsection. The Timers' frequency should be speed up
 * For event-based communication on the serial port, create a large String variable. Our commands sent from the computer will be entered here. It is taken care of at the very end of the Arduino code.
-* We search for our DS18B20 thermometer by calling **sensors.getAddress(insideThermometer, 0)**, the result is stored. Then we dumb down the sensor to 10-bit resolution (0.25°). You don't need better than this for the project.
+* We search for our DS18B20 thermometer by calling `sensors.getAddress(insideThermometer, 0)`, the result is stored. Then we dumb down the sensor to 10-bit resolution (0.25°). You don't need better than this for the project.
 
 ```Arduino
 void setup() {  // The initial setup, that will run every time when we connect to the Arduino via serial.
@@ -340,8 +340,8 @@ float getTemperature(char Source) {
 These are the two interrupt functions that store the time between two calls. Using the long variable may not have been a good choice because the [microcontroller does not read 32 bits at once](https://www.arduino.cc/reference/en/language/variables/variable-scope-qualifiers/volatile/). The interrupt should be turned off during the time spent in the function [detachInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/detachinterrupt/). I had no problem with the current implementation in this project.
 
 * In the last function, we calculate the speed, for which I had to introduce a correction due to the frequency change of Timer0.
-* Note the one-line **if else** structure: "**() ? :**".
-* The operation "**<<**" means shifting the bits, or multiplying by 2<sup>N</sup>.
+* Note the one-line `if else` structure: `() ? :`.
+* The operation `<<` means shifting the bits, or multiplying by 2^(bitshift).
 
 ```Arduino
 void tachC() {
@@ -371,13 +371,13 @@ The [loop()](https://www.arduino.cc/reference/en/language/structure/sketch/loop/
 
 * Not caring about resources, I use an if-else if-else structure to make decisions based on entered commands.
   * I search for characters or a single character in the String object of the incoming command.
-  * The search is only executed if the command arriving on the serial port has been completed. This is the check: **if (stringComplete) {**.
+  * The search is only executed if the command arriving on the serial port has been completed. This is the check: `if (stringComplete) {`.
   * Further interpretation of the commands is done in the [switch/case](https://www.arduino.cc/reference/en/language/structure/control-structure/switchcase/) structure. This was choosen because of expandability.
   * The answers to the serial port can be sent in the [Serial.print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print) and the[Serial.println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println) commands.
 * I would like to highlight a few interesting functions:
   * [constrain()](https://www.arduino.cc/reference/en/language/functions/math/constrain/) - we want to constrain a value between the minimum and maximum values.
   * [map()](https://www.arduino.cc/reference/en/language/functions/math/map/) - we want to scale a value to a different range.
-* If we want a new command, it must be added here in a new **} else if () {** structure.
+* If we want a new command, it must be added here in a new `} else if () {` structure.
 
 ```Arduino
 
@@ -567,7 +567,7 @@ If no command closing character was received on the serial port, read the temper
 
 ## Serial Communication
 
-This is where the magic happens in the [SerialEvent()](https://www.arduino.cc/reference/en/language/functions/communication/serial/serialevent/) function. I used this code in several places, its source is a built-in example program [SerialEvent](https://docs.arduino.cc/built-in-examples/communication/SerialEvent). As soon as a character arrives on the serial port and we have reached the end of loop(), that character or characters are appended to the command string.
+This is where the magic happens in the [SerialEvent()](https://www.arduino.cc/reference/en/language/functions/communication/serial/serialevent/) function. I used this code in several places, its source is a built-in example program [SerialEvent](https://docs.arduino.cc/built-in-examples/communication/SerialEvent). As soon as a character arrives on the serial port and we have reached the end of `loop()`, that character or characters are appended to the command string.
 
 * The end of the command is indicated by a carriage return character.
 

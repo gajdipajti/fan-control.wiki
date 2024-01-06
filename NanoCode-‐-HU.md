@@ -2,13 +2,13 @@
 
 *A dokumentáció, rajzok, áramköri vázlatok [CC BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.hu) license alatt érhetőek el.*
 
-A wiki oldalon található kód megeshet hogy nem követi a git repozitóriumban található kód frissítéseit. 
+A wiki oldalon található kód megeshet hogy nem követi a git repozitóriumban található kód frissítéseit.
 
 Arduino környezetben egy [Assembly/C/C++ keverék nyelvet](https://www.arduino.cc/reference/en/) használunk. Ha nem ásunk mélyre, akkor elegendő a C tudás. Kódrészenként megyek végig.
 
 ## Fejléc
 
-Általában igyekszem a kódon belül dokumentálni, erre használom a fejlécet. 
+Általában igyekszem a kódon belül dokumentálni, erre használom a fejlécet.
 
 * Először definiálom a használt portokat.
 * A következő rész a soros porton kiadható parancsok.
@@ -35,7 +35,7 @@ Pin Assignment:
    * PIN D3  (Timer2) Tachometer - Interrupt ChD
 
   Temperature measurement (one is enough):
-   * PIN D12          Dallas 1-wire DS18B20
+   * PIN D4           Dallas 1-wire DS18B20
    * PIN A7  (ADC)    LM35
    * PIN A6  (ADC)    NTC Thermistor - NTC B57164K0472K000 Rn: 4k7 Ohm; K = 3950; Rs = 4k7 Ohm
    * PIN A0  (ADC)    AD22100KTZ
@@ -45,7 +45,7 @@ Pin Assignment:
    * PIN A3  (ADC) - tC
 
   Optional display pins:
-   * PIN D4        - button press
+   * PIN D12       - button press
    * PIN A4  (LCD) - reserved for I2C
    * PIN A5  (LCD) - reserved for I2C
 
@@ -103,11 +103,11 @@ Serial Commands:
   * [const](https://www.arduino.cc/reference/en/language/variables/variable-scope-qualifiers/const/) - Konstansok, a futásidőben már nem tudjuk változtatni értéküket.
   * [volatile](https://www.arduino.cc/reference/en/language/variables/variable-scope-qualifiers/volatile/) - RAM-ba helyezi a változót, mert értéke változhat például megszakítások esetén.
 * A fizikai pineket is itt definiálom konstans byte típus szerint.
-* A hőmérséklet forrását a **char tempSource = 'D';** változóval tudjuk módosítani.
-* A tömbök esetén ha csak egy dimenziósak, nem szükséges a méretet meghatározni, ilyen példáup a **const byte pwm[] = {5, 6, 9, 10, 11};** sor.
-* Egyszerűsítés miatt érdemes nagyobb tömböket használni, hogy az egyes értékekre dinamikusan tudjunk hivatkozni. Erre készülök a **pwm[]** és **preset[][8]** tömbökkel kapcsolatban. Az utóbbiakban tárolom a fordulatszám és hőmérséklet beállításokat.
+* A hőmérséklet forrását a `char tempSource = 'D';` változóval tudjuk módosítani.
+* A tömbök esetén ha csak egy dimenziósak, nem szükséges a méretet meghatározni, ilyen példáup a `const byte pwm[] = {5, 6, 9, 10, 11};` sor.
+* Egyszerűsítés miatt érdemes nagyobb tömböket használni, hogy az egyes értékekre dinamikusan tudjunk hivatkozni. Erre készülök a `pwm[]` és `preset[][8]` tömbökkel kapcsolatban. Az utóbbiakban tárolom a fordulatszám és hőmérséklet beállításokat.
 * Az I^2 LCD kijelzőnek fenntartok két analóg lábat.
-* Ha valamit módosítani kellhet, akkor azok a **preset[][8]** beállításai, illetve a hőmérséklet adat forrása. Nem hiszem hogy törölni kell kódot.
+* Ha valamit módosítani kellhet, akkor azok a `preset[][8]` beállításai, illetve a hőmérséklet adat forrása. Nem hiszem hogy törölni kell kódot.
 
 ```Arduino
 #include <Wire.h> 
@@ -200,7 +200,7 @@ A [setup()](https://www.arduino.cc/reference/en/language/structure/sketch/setup/
 * A megszakításokat az [attachInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/) és a [digitalPinToInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/digitalpintointerrupt/) hívásokkal csatoljuk a megfelelő lábakhoz.[egyéb](http://gammon.com.au/interrupts)
 * A Timer-ek beállításával szórakoztam egy kicsit, a PWM wiki alfejezetben erről bővebben is lehet olvasni. Elég az, hogy ki kellett pörgetni a Timer-eket.
 * A soros porton történő esemény alapú kommunikációhoz hozzunk létre egy nagy String változót. Ide íródnak majd be a parancsaink, amit a számítógépről küldünk. A hogyanról az Arduino kód legvége gondoskodik.
-* A DS18B20 hőmérőnket keressük meg a **sensors.getAddress(insideThermometer, 0)** hívással, az eredményt eltároljuk. Majd a szenzort visszabutítjuk 10 bit-es felbontásra (0,25°), hogy ilyet is csináljunk. Ennél nem kell jobb a projekthez.
+* A DS18B20 hőmérőnket keressük meg a `sensors.getAddress(insideThermometer, 0)` hívással, az eredményt eltároljuk. Majd a szenzort visszabutítjuk 10 bit-es felbontásra (0,25°), hogy ilyet is csináljunk. Ennél nem kell jobb a projekthez.
 
 ```Arduino
 void setup() {  // The initial setup, that will run every time when we connect to the Arduino via serial.
@@ -340,8 +340,8 @@ float getTemperature(char Source) {
 A megszakítások függvényei, amelyek a két hívás közötti időt tárolják el. A long változó használata nem biztos, hogy jó választás volt, mert a [mikrovezérlő nem egyszerre olvassa ki a 32 bitet](https://www.arduino.cc/reference/en/language/variables/variable-scope-qualifiers/volatile/). Ki kellene kapcsolni a megszakítást a függvényben töltött idő alatt [detachInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/detachinterrupt/). Ennél a projektnél nem volt gondom belőle.
 
 * Az utolsó függvényben pedig kiszámoljuk a fordulatszámot, amihez egy korrekciót is be kellett vezetnem a Timer0 állítása miatt.
-* Itt egy egysoros **if else** struktúrát használok a "**() ? :**" írásmód szerint.
-* A "**<<**" művelet pedig a bitek eltolását jelenti.
+* Itt egy egysoros `if else` struktúrát használok a `() ? :` írásmód szerint.
+* A `<<` művelet pedig a bitek eltolását jelenti.
 
 ```Arduino
 void tachC() {
@@ -369,15 +369,15 @@ unsigned long toRPM(unsigned long irpm, byte correction) {
 
 A [loop()](https://www.arduino.cc/reference/en/language/structure/sketch/loop/) függvénybe kerül az a kód aminek mindig futnia kell egy végtelen ciklusban. Bármilyen műveletet szeretnék végezni, azt ide kell beírni.
 
-* Nem törődve az erőforrásokkal egy if-else if-else struktúrát használok a beírt parancsok alapján történő döntéshozatalra. A cél annyi, hogy legyen átlátható.
+* Nem törődve az erőforrásokkal egy if-**else if**-else struktúrát használok a beírt parancsok alapján történő döntéshozatalra. A cél annyi, hogy legyen átlátható.
   * A bejövő parancsok String objektumában keresek karaktereket.
-  * A parancskeresés csak akkor fut le, ha a soros porton érkező parancsot teljesen beírtuk **if (stringComplete) {**.
+  * A parancskeresés csak akkor fut le, ha a soros porton érkező parancsot teljesen beírtuk `if (stringComplete) {`.
   * A parancsok tovább értelmezését [switch/case](https://www.arduino.cc/reference/en/language/structure/control-structure/switchcase/) struktúrában oldom meg. Ez a bővíthetőség miatt.
   * A soros portra a válaszokat a [Serial.print](https://www.arduino.cc/reference/en/language/functions/communication/serial/print) és [Serial.println](https://www.arduino.cc/reference/en/language/functions/communication/serial/println) parancsokkal írom ki.
 * Pár érdekes függvényt emelnék ki:
   * [constrain()](https://www.arduino.cc/reference/en/language/functions/math/constrain/) - egy értéket szeretnénk a minimum és maximum értékek között tartani.
   * [map()](https://www.arduino.cc/reference/en/language/functions/math/map/) - egy értéket szeretnénk átskálázni.
-* Ha új parancsot szeretnénk, akkor itt kell felvenni egy új **} else if () {** struktúrában
+* Ha új parancsot szeretnénk, akkor itt kell felvenni egy új `} else if () {` struktúrában
 
 ```Arduino
 
@@ -567,7 +567,7 @@ Ha nem érkezett soros porton parancs lezáró karakter, akkor olvassuk ki a hő
 
 ## Soros porti kommunikáció
 
-Itt történik a varázslat a [SerialEvent()](https://www.arduino.cc/reference/en/language/functions/communication/serial/serialevent/) függvényben. Ezt a kódot több helyen használtam, a forrása egy beépített példa program [SerialEvent](https://docs.arduino.cc/built-in-examples/communication/SerialEvent). Amint érkezik egy karakter a soros porton és a loop() végére érkeztünk, akkor azt a karaktert vagy karaktereket hozzáfűzzük a parancshoz.
+Itt történik a varázslat a [SerialEvent()](https://www.arduino.cc/reference/en/language/functions/communication/serial/serialevent/) függvényben. Ezt a kódot több helyen használtam, a forrása egy beépített példa program [SerialEvent](https://docs.arduino.cc/built-in-examples/communication/SerialEvent). Amint érkezik egy karakter a soros porton és a `loop()` végére érkeztünk, akkor azt a karaktert vagy karaktereket hozzáfűzzük a parancshoz.
 
 * A parancs végét kocsi-vissza karakterrel jelezzük.
 
