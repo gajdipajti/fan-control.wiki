@@ -168,7 +168,7 @@ $$
 
 A probléma ezzel a módszerrel, hogy nem terhelhető, mert akkor megváltozik a feszültség érték. Ennél sokkal pontosabb eredményt kapunk egy feszültség stabilizátort használunk, vagy még pontosabbat, ha egy feszültség referenciát használunk.
 
-Feszültség stabilizátorok általában terhelhetőek is 100 mA - 3 A tartományon tipikusan, és a klasszikusa ennek a kategóriának az [L7805](https://www.farnell.com/datasheets/2307057.pdf), ami 7,5 V - 35 V tartományból stabil 5 V-ot állít elő. A különbséget az átfolyó áram szerint pedig elfűti (hűteni kell). Valamint a stabilabb feszültség eléréséhez a bemeneten egy 330 nF-os a kimeneten pedig egy 100 nF-os kondenzátort kell használni az adatlap szerint.
+Feszültség stabilizátorok általában terhelhetőek is 100 mA - 3 A tartományon tipikusan, és a klasszikusa ennek a kategóriának az [L7805](https://www.farnell.com/datasheets/2307057.pdf), ami 7,5 V - 35 V tartományból stabil 5 V-ot állít elő. A különbséget az átfolyó áram szerint pedig elfűti (hűteni kell). Valamint a stabilabb feszültség eléréséhez a bemeneten egy 330 nF-os a kimeneten pedig egy 100 nF-os kondenzátort kell használni az adatlap szerint. Az Arduino Nanón is található egy a V<sub>IN</sub> táplálás esetén, az [LM1117MPX-5.0](https://www.ti.com/product/LM1117/part-details/LM1117MPX-5.0/NOPB), ami 800 mA terhelhetőségű és a 6,5 V - 15 V tartományból stabil 5 V-ot állít elő.
 
 Ha csak kis mértékű terhelhetőség kell, viszont annál precízebb és pontosabb érték, akkor feszültség referenciát használunk.
 
@@ -285,13 +285,13 @@ További előnye, hogy egy 1-Wire hálózaton (tehát egy digitális I/O lábat 
 
 További információ:
 
- * [Maxim Dallas 1-Wire, MicroLan, iButton: A Hobbyist's View](https://skywoof.com/aru/e1didx.htm)
- * [Teensy OneWire Library](https://www.pjrc.com/teensy/td_libs_OneWire.html)
- * [Dallas Temperature Control Library](https://www.milesburton.com/w/index.php/Dallas_Temperature_Control_Library)
- * [Hőmérséklet mérő Pi](https://logout.hu/cikk/homerseklet_mero_pi/teljes.html)
- * [GreatScott! - Electronic Basics #36: SPI and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-36-spi-and-how-to-use:9)
- * [GreatScott! - Electronic Basics #19: I2C and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-19-i2c-and-how-to-use:9)
- * [GreatScott! - Electronic Basics #15: Temperature Measurement (Part 1) || NTC, PT100, Wheatstone Bridge](https://odysee.com/@GreatScott:a/electronic-basics-15-temperature:0)
+* [Maxim Dallas 1-Wire, MicroLan, iButton: A Hobbyist's View](https://skywoof.com/aru/e1didx.htm)
+* [Teensy OneWire Library](https://www.pjrc.com/teensy/td_libs_OneWire.html)
+* [Dallas Temperature Control Library](https://www.milesburton.com/w/index.php/Dallas_Temperature_Control_Library)
+* [Hőmérséklet mérő Pi](https://logout.hu/cikk/homerseklet_mero_pi/teljes.html)
+* [GreatScott! - Electronic Basics #36: SPI and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-36-spi-and-how-to-use:9)
+* [GreatScott! - Electronic Basics #19: I2C and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-19-i2c-and-how-to-use:9)
+* [GreatScott! - Electronic Basics #15: Temperature Measurement (Part 1) || NTC, PT100, Wheatstone Bridge](https://odysee.com/@GreatScott:a/electronic-basics-15-temperature:0)
 
 ### Összegzés
 

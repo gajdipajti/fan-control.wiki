@@ -25,3 +25,11 @@ If you have an idea about how to improve the project, just file an issue.
 4. [Circuit](./Circuit-‐-EN)
 5. [Arduino Nano code](./NanoCode-‐-EN)
 6. [Munin plugin](./MuninPlugin-‐-EN)
+
+## In-press
+
+## Whoami
+
+**HUN**: Kutatóként dolgozom, hobbi szinten foglalkozom elektronikával. Egyetemi képzésem alatt tanultuk is, azóta nem szeretném ha elkopna ez a tudás. A nyílt forrású szabad szoftver és hardver iránt elkötelezett vagyok, amit a szabadidőmben csinálok, azt használja nyugodtan más is.
+
+**ENG**: I work as a researcher, electronics is only my hobby. During my university studies I learned electronics, and I do not want to forget that knowledge. I am committed to the free and open source software and hardware. What I do in my free time can be used by anyone.

@@ -163,7 +163,7 @@ $$
 
 The problem with this method is that it cannot draw current from the middle point, because then the voltage value changes. A much more accurate result is obtained if a voltage stabilizer is used, or even more accurate if a voltage reference is used.
 
-Voltage stabilizers can usually be loaded in the range of 100 mA - 3 A typically, and the classic of this category is the [L7805](https://www.farnell.com/datasheets/2307057.pdf), which produces a stable 5 V from the range of 7.5 V - 35 V. The difference is the waste heat (must be cooled) according to the current flowing through it and the voltage dropped. Also, to achieve a more stable voltage, a 330 nF capacitor must be used at the input and a 100 nF capacitor at the output terminals, according to the data sheet.
+Voltage stabilizers can usually be loaded in the range of 100 mA - 3 A typically, and the classic of this category is the [L7805](https://www.farnell.com/datasheets/2307057.pdf), which produces a stable 5 V from the range of 7.5 V - 35 V. The difference is the waste heat (must be cooled) according to the current flowing through it and the voltage dropped. Also, to achieve a more stable voltage, a 330 nF capacitor must be used at the input and a 100 nF capacitor at the output terminals, according to the data sheet. Arduino Nano also has one built in for V<sub>IN</sub> power supply, the [LM1117MPX-5.0](https://www.ti.com/product/LM1117/part-details/LM1117MPX-5.0/NOPB), which has a typical maximum current of 800 mA and produces a stable 5 V from the 6.5 V - 15 V input range.
 
 If only a small amount of load capacity is required, but a more precise and accurate value, then we use a voltage reference.
 
@@ -187,6 +187,8 @@ In the table below, we can see with what resolution we can digitize the voltage 
 The 5 V or 1.1 V reference for Arduino is sufficient for this project. The exact value will be determined by our choice of temperature sensor. However, the 5.0 V value is only stable if the board is powered from the V<sub>IN</sub> pin. In the case of Raspberry Pi, if we choose a temperature measurement that requires an external **A/D** converter, we can use the 3.3 V reference voltage. Or we choose an external voltage reference with a smaller value.
 
 ## Temperature measurement
+
+I would like to show several solutions for measuring external temperature, any of which may be suitable for measuring the temperature of the air or a surface. From our point of view, either would be sufficient. We are only interested in the range of 10 °C - 85 °C, there is no need to pay attention to corrosive substances, there are no special requirements for dust or condensing water. But let's see how we can choose from the options. I will use three concepts: **precision**, **accuracy** and **linearity**. I explain them in the summary.
 
 ### Voltage output sensor type
 
@@ -287,13 +289,13 @@ Another advantage is that we can communicate with several sensors in a half-dupl
 
 More resources:
 
- * [Maxim Dallas 1-Wire, MicroLan, iButton: A Hobbyist's View](https://skywoof.com/aru/e1didx.htm)
- * [Teensy OneWire Library](https://www.pjrc.com/teensy/td_libs_OneWire.html)
- * [Dallas Temperature Control Library](https://www.milesburton.com/w/index.php/Dallas_Temperature_Control_Library)
- * [Hőmérséklet mérő Pi](https://logout.hu/cikk/homerseklet_mero_pi/teljes.html)
- * [GreatScott! - Electronic Basics #36: SPI and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-36-spi-and-how-to-use:9)
- * [GreatScott! - Electronic Basics #19: I2C and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-19-i2c-and-how-to-use:9)
- * [GreatScott! - Electronic Basics #15: Temperature Measurement (Part 1) || NTC, PT100, Wheatstone Bridge](https://odysee.com/@GreatScott:a/electronic-basics-15-temperature:0)
+* [Maxim Dallas 1-Wire, MicroLan, iButton: A Hobbyist's View](https://skywoof.com/aru/e1didx.htm)
+* [Teensy OneWire Library](https://www.pjrc.com/teensy/td_libs_OneWire.html)
+* [Dallas Temperature Control Library](https://www.milesburton.com/w/index.php/Dallas_Temperature_Control_Library)
+* [Hőmérséklet mérő Pi](https://logout.hu/cikk/homerseklet_mero_pi/teljes.html)
+* [GreatScott! - Electronic Basics #36: SPI and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-36-spi-and-how-to-use:9)
+* [GreatScott! - Electronic Basics #19: I2C and how to use it](https://odysee.com/@GreatScott:a/electronic-basics-19-i2c-and-how-to-use:9)
+* [GreatScott! - Electronic Basics #15: Temperature Measurement (Part 1) || NTC, PT100, Wheatstone Bridge](https://odysee.com/@GreatScott:a/electronic-basics-15-temperature:0)
 
 ### Summary
 
