@@ -250,8 +250,9 @@ void setup() {  // The initial setup, that will run every time when we connect t
   if (!sensors.getAddress(insideThermometer, 0)) {
     Serial.println("Unable to find address for Device 0");
     dallasPresent = false;
+  } else {
+    sensors.setResolution(insideThermometer, 10);
   }
-  sensors.setResolution(insideThermometer, 10);
 
   digitalWrite(LED_BUILTIN, LOW);
 }
@@ -383,13 +384,20 @@ The [loop()](https://www.arduino.cc/reference/en/language/structure/sketch/loop/
 
 void loop() {
   if (stringComplete) {
-    Serial.println(inputString);
+    // Serial.println(inputString); // Echo
     if (inputString.startsWith("t")) {
       switch(inputString.charAt(1)) {
         case '?':
           Serial.println(getTemperature(tempSource)); break;
         case 's':
           Serial.println(tempSource); break;  // Display source
+          if (dallasPresent) { 
+            Serial.print("Device DS18B20 Address: ");
+            for (byte jdx = 0; jdx < 8; jdx++) {
+              Serial.print(insideThermometer[jdx], HEX);
+            }
+            Serial.println(";");
+          }
         case 'N':
           Serial.println(ntcTemp());  break;  // Only for debugging
         case 'L':
@@ -442,12 +450,11 @@ void loop() {
     } else if (inputString.startsWith("rpm")) {
       switch(inputString.charAt(3)) {
         case 'C':
-
           Serial.println(toRPM(t_irpmC, t0_corr)); break;
         case 'D':
           Serial.println(toRPM(t_irpmD, t0_corr)); break;
         case '?':
-          Serial.print(toRPM(t_irpmC, t0_corr)); Serial.print("; ");
+          Serial.print(toRPM(t_irpmC, t0_corr)); Serial.print(";");
           Serial.println(toRPM(t_irpmD, t0_corr)); break;
         default:
           Serial.print("Syntax Error: "); Serial.println(inputString);
